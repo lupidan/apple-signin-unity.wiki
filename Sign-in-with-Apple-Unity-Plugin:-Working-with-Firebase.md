@@ -23,11 +23,11 @@ We will adapt the code in step 4.
 https://github.com/lupidan/apple-signin-unity#implement-sign-in-with-apple
 
 ### Step 2: Generating a random RAW Nonce
-We need to generate some **random string to send to Firebase**, and check that the credentials we received from Apple are correct. Firebase guide recommendation is to generate a cryptographically random nonce, like the one described here:
+We need to generate some **random string to send to Firebase**, and check that the credentials we received from Apple are correct. Firebase guide recommends this method to generate one:
 
 https://auth0.com/docs/api-auth/tutorials/nonce#generate-a-cryptographically-random-nonce
 
-This is my **personal** take on a C# version of the recommended method:
+This is my **personal** take on a C# version of it:
 ```csharp
 using System;
 using System.Collections.Generic;
@@ -77,7 +77,7 @@ private static string GenerateRandomString(int length)
 
 ### Step 3: Generate the SHA256 of the RAW Nonce
 
-This is the nonce we will **send to Apple** when attempting a Login process. We will generate the SDA256 hash of the Raw nonce we generated in Step 1.
+This is the nonce we will **send to Apple** when attempting a Login. We will generate the SHA256 hash of the Raw nonce we generated in Step 2.
 
 ```csharp
 using System.Security.Cryptography;
@@ -101,8 +101,8 @@ private static string GenerateSHA256NonceFromRawNonce(string rawNonce)
 
 ### Step 4: Assemble all the pieces
 
-Once we have those two things ready, we can add that in our code to sign in with apple, and for quick login.
-Both callbacks can cast the credential to `IAppleIDCredential` and authenticate with firebase with it and the Raw nonce.
+Once we have all the pieces ready, we can assenble everything toghether.
+Adapting our current `LoginWithAppleId` and `QuickLogin`calls, and performing a common authentication with Firebase, receiving, finally, a `FirebaseUser` if everything goes well.
 
 #### Adapted Login With Apple Id call
 ```csharp
