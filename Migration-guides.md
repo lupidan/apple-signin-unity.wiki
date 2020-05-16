@@ -1,3 +1,22 @@
+# From v1.1.0 to v1.2.0
+## Mandatory changes
+
+⚠️⚠️ **Your PostProcessing build should be updated to ensure full compatibility on iOS if compiling with 2019.3**
+
+```diff
+- manager.AddSignInWithApple();
++ manager.AddSignInWithAppleWithCompatibility();
+```
+***
+Due to the introduction of macOS support, a namespace was changed.
+```diff
+- using AppleAuth.IOS.NativeMessages;
++ using AppleAuth.Native;
+```
+***
+**macOS support was added**. This means if you build your game for macOS, a new `MacOSAppleAuthManager.bundle` will be included in your `.app` file, so you need to codesign it as well. More details about codesigning can be found in `/docs/macOS_NOTES.md`
+
+
 # From v1.0.0 to v1.1.0
 ## Mandatory changes
 
