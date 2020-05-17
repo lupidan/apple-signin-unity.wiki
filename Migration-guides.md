@@ -1,11 +1,26 @@
 # From v1.1.0 to v1.2.0
 ## Mandatory changes
 
-⚠️⚠️ **Your PostProcessing build should be updated to ensure full compatibility on iOS if compiling with 2019.3**
+⚠️⚠️ **Your PostProcessing build should be updated to ensure full compatibility on iOS**
+
+### Unity 2019.3 onwards:
 
 ```diff
+var project = new PBXProject();
+project.ReadFromString(System.IO.File.ReadAllText(projectPath));
+var manager = new ProjectCapabilityManager(projectPath, "Entitlements.entitlements", null, project.GetUnityMainTargetGuid());
+- manager.AddSignInWithApple();
++ manager.AddSignInWithAppleWithCompatibility(project.GetUnityFrameworkTargetGuid());
+manager.WriteToFile();
+```
+
+### Previous Unity versions:
+
+```diff
+var manager = new ProjectCapabilityManager(projectPath, "Entitlements.entitlements", PBXProject.GetUnityTargetName());
 - manager.AddSignInWithApple();
 + manager.AddSignInWithAppleWithCompatibility();
+manager.WriteToFile();
 ```
 ***
 Due to the introduction of macOS support, a namespace was changed.
